@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alquiler Dúplex — B° Monseñor Maresma, Luzuriaga</title>
+  <meta name="description" content="Dúplex en alquiler. 3 dormitorios, cochera, churrasquera, vestidor. B° Monseñor Maresma, Luzuriaga, Maipú. Dueño directo." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f7f4;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --accent: #c0392b;
+      --accent-dark: #96281b;
+      --wa: #25D366;
+      --wa-dark: #1da851;
+      --border: #e4e0da;
+      --radius: 12px;
+      --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HERO CAROUSEL ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 500px;
+      max-height: 780px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.08) 0%,
+        rgba(0,0,0,0.0) 40%,
+        rgba(0,0,0,0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 24px 28px;
+      color: #fff;
+    }
+
+    .hero-caption .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .hero-caption h1 {
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .hero-caption .location {
+      font-size: 14px;
+      opacity: 0.88;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* carousel controls */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .carousel-btn:hover { background: rgba(255,255,255,0.32); }
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      border: none;
+    }
+    .dot.active { background: #fff; transform: scale(1.3); }
+
+    .counter {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    /* ── PRICE STRIP ── */
+    .price-strip {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 18px 20px;
+    }
+
+    .price-strip .price {
+      font-size: clamp(26px, 6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .price-strip .price-sub {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card .icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .feature-card .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .feature-card .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── CONDITIONS ── */
+    .conditions-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .conditions-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .conditions-list li:last-child { border-bottom: none; }
+
+    .conditions-list .icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .conditions-list .item-text strong {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .conditions-list .item-text span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ── MAP ── */
+    .map-wrapper {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 340px;
+      display: block;
+      border: none;
+    }
+
+    .map-address {
+      background: var(--white);
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      background: var(--white);
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--wa);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.45);
+    }
+
+    .btn-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* ── STICKY CTA ── */
+    .sticky-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--wa);
+      color: #fff;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      z-index: 100;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .sticky-wa:hover { transform: scale(1.1); background: var(--wa-dark); }
+    .sticky-wa svg { width: 28px; height: 28px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1a1a;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    /* ── GALLERY THUMBS ── */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .thumb {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .thumb:hover { border-color: var(--accent); transform: scale(1.03); }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      color: #fff;
+      font-size: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 36px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    .lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+    .lightbox-nav.prev { left: 14px; }
+    .lightbox-nav.next { right: 14px; }
+    .lightbox-counter {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .thumb-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ HERO CAROUSEL ══════ -->
+<div class="hero" id="carousel">
+  <div class="carousel-track" id="track">
+    <!-- slides injected by JS -->
+  </div>
+  <div class="hero-overlay"></div>
+
+  <button class="carousel-btn prev" onclick="carouselMove(-1)">&#8249;</button>
+  <button class="carousel-btn next" onclick="carouselMove(1)">&#8250;</button>
+
+  <div class="carousel-dots" id="dots"></div>
+  <div class="counter" id="counter">1 / 47</div>
+
+  <div class="hero-caption">
+    <span class="badge">Alquiler · Dueño Directo</span>
+    <h1>Dúplex en B° Monseñor Maresma</h1>
+    <div class="location">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Luzuriaga, Maipú · a 1 cuadra del Carril Gabrieli
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PRICE STRIP ══════ -->
+<div class="price-strip">
+  <div class="price">$790.000 / mes</div>
+  <div class="price-sub">Pesos argentinos · Ajuste trimestral IPC INDEC</div>
+</div>
+
+<!-- ══════ DESCRIPCIÓN ══════ -->
+<section>
+  <div class="container">
+    <div class="section-label">La Propiedad</div>
+    <h2>Dúplex amplio, luminoso y bien terminado</h2>
+    <p>
+      Casa tipo dúplex de dos plantas en barrio privado, construida en ladrillo visto, con pisos de parquet espiga y techos de vigas de madera. Ambientes cálidos y de calidad.
+    </p>
+    <p>
+      Planta baja: living-comedor integrado, cocina renovada con muebles grises y mesada de granito, lavadero y baño de servicio. Patio con churrasquera de ladrillo y mesada. Cochera cubierta.
+    </p>
+    <p>
+      Planta alta: tres dormitorios con pisos de parquet, vestidor completo con iluminación, baño principal. Todos los ambientes con aire acondicionado split.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="icon">🛏️</span>
+        <div class="label">3 Dormitorios</div>
+        <div class="sub">con A/C split</div>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🚿</span>
+        <div class="label">2 Baños</div>
+        <div class="sub">+ baño de servicio</div>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🚗</span>
+        <div class="label">Cochera</div>
+        <div class="sub">cubierta</div>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🔥</span>
+        <div class="label">Churrasquera</div>
+        <div class="sub">ladrillo visto</div>
+      </div>
+      <div class="feature-card">
+        <span class="icon">👗</span>
+        <div class="label">Vestidor</div>
+        <div class="sub">con iluminación</div>
+      </div>
+      <div class="feature-card">
+        <span class="icon">🪵</span>
+        <div class="label">Parquet espiga</div>
+        <div class="sub">vigas de madera</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ GALERÍA ══════ -->
+<section>
+  <div class="container">
+    <div class="section-label">Fotos</div>
+    <h2>47 fotos de la propiedad</h2>
+    <p>Hacé click en cualquier foto para verla en tamaño completo.</p>
+    <div class="thumb-grid" id="thumbGrid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONDICIONES ══════ -->
+<section>
+  <div class="container">
+    <div class="section-label">Condiciones</div>
+    <h2>Todo lo que necesitás saber</h2>
+
+    <ul class="conditions-list">
+      <li>
+        <span class="icon">📅</span>
+        <div class="item-text">
+          <strong>Contrato de 2 años</strong>
+          <span>Vigente desde el 1° de abril de 2026 · Ley vigente DNU 70/2023</span>
+        </div>
+      </li>
+      <li>
+        <span class="icon">💵</span>
+        <div class="item-text">
+          <strong>1 mes de anticipo + 1 mes de depósito</strong>
+          <span>$790.000 + $790.000 = $1.580.000 al momento de la firma</span>
+        </div>
+      </li>
+      <li>
+        <span class="icon">📈</span>
+        <div class="item-text">
+          <strong>Ajuste trimestral IPC INDEC</strong>
+          <span>Actualización cada 3 meses según índice de precios al consumidor</span>
+        </div>
+      </li>
+      <li>
+        <span class="icon">🏦</span>
+        <div class="item-text">
+          <strong>Pago por transferencia bancaria</strong>
+          <span>Del 1° al 5° de cada mes · Banco Galicia</span>
+        </div>
+      </li>
+      <li>
+        <span class="icon">💡</span>
+        <div class="item-text">
+          <strong>Servicios a cargo del inquilino</strong>
+          <span>Luz, gas, agua, AYSAM, ABL e internet</span>
+        </div>
+      </li>
+      <li>
+        <span class="icon">👤</span>
+        <div class="item-text">
+          <strong>Dueño directo</strong>
+          <span>Sin comisión de inmobiliaria</span>
+        </div>
+      </li>
+      <li>
+        <span class="icon">📋</span>
+        <div class="item-text">
+          <strong>Se requieren 2 fiadores con recibo de sueldo</strong>
+          <span>Fianza solidaria · Ingresos mínimos requeridos</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════ MAPA ══════ -->
+<section>
+  <div class="container">
+    <div class="section-label">Ubicación</div>
+    <h2>B° Monseñor Maresma · Luzuriaga, Maipú</h2>
+    <p>A una cuadra del Carril Gabrieli, zona tranquila con excelente acceso a Mendoza capital.</p>
+    <div class="map-wrapper">
+      <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-68.8198%2C-32.9493%2C-68.7899%2C-32.9333&layer=mapnik&marker=-32.94127%2C-68.80486"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación de la propiedad"
+      ></iframe>
+      <div class="map-address">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        San Francisco de Asís, B° Monseñor Maresma · Luzuriaga, Maipú, Mendoza
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CTA ══════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label">Contacto</div>
+    <h2>¿Te interesa? Escribinos</h2>
+    <p>Coordinamos visita. Dueño directo, sin intermediarios.</p>
+    <a href="https://wa.me/5492615352771?text=Hola%2C%20vi%20el%20anuncio%20del%20d%C3%BAplex%20en%20B%C2%B0%20Monse%C3%B1or%20Maresma%20y%20me%20interesa%20m%C3%A1s%20info." class="btn-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <p>Alquiler dúplex · B° Monseñor Maresma, Luzuriaga, Maipú · Mendoza, Argentina &nbsp;·&nbsp; Dueño directo</p>
+</footer>
+
+<!-- ══════ STICKY WA ══════ -->
+<a href="https://wa.me/5492615352771?text=Hola%2C%20vi%20el%20anuncio%20del%20d%C3%BAplex%20en%20B%C2%B0%20Monse%C3%B1or%20Maresma%20y%20me%20interesa%20m%C3%A1s%20info." class="sticky-wa" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ══════ LIGHTBOX ══════ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">&#215;</button>
+  <button class="lightbox-nav prev" onclick="lightboxMove(-1)">&#8249;</button>
+  <img id="lightboxImg" src="" alt="Foto de la propiedad" />
+  <button class="lightbox-nav next" onclick="lightboxMove(1)">&#8250;</button>
+  <div class="lightbox-counter" id="lbCounter"></div>
+</div>
+
+<script>
+  // ── PHOTOS ──
+  const TOTAL = 47;
+  const photos = Array.from({length: TOTAL}, (_, i) => `images/foto${i+1}.jpg`);
+
+  // Curated order: best photos first for the hero carousel
+  // Front → Living → Kitchen → Bedroom → Closet → Patio → rest
+  const carouselOrder = [2, 26, 35, 43, 16, 7, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15,
+    17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34,
+    36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47].map(n => `images/foto${n}.jpg`);
+
+  // ── CAROUSEL ──
+  let current = 0;
+  const track = document.getElementById('track');
+  const dotsEl = document.getElementById('dots');
+  const counterEl = document.getElementById('counter');
+
+  // Build slides
+  carouselOrder.forEach((src, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'carousel-slide';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `Foto ${i+1}`;
+    img.loading = i < 3 ? 'eager' : 'lazy';
+    slide.appendChild(img);
+    track.appendChild(slide);
+  });
+
+  // Build dots (max 10 visible)
+  const DOT_MAX = 10;
+  for (let i = 0; i < Math.min(carouselOrder.length, DOT_MAX); i++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i * Math.ceil(carouselOrder.length / DOT_MAX)));
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    current = (n + carouselOrder.length) % carouselOrder.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    counterEl.textContent = `${current + 1} / ${carouselOrder.length}`;
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === Math.floor(current / Math.ceil(carouselOrder.length / DOT_MAX)));
+    });
+  }
+
+  function carouselMove(dir) { goTo(current + dir); }
+
+  // Auto-advance
+  let autoTimer = setInterval(() => carouselMove(1), 5000);
+  document.getElementById('carousel').addEventListener('mouseenter', () => clearInterval(autoTimer));
+  document.getElementById('carousel').addEventListener('mouseleave', () => {
+    autoTimer = setInterval(() => carouselMove(1), 5000);
+  });
+
+  // Touch swipe
+  let startX = null;
+  track.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive: true});
+  track.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) carouselMove(diff > 0 ? 1 : -1);
+    startX = null;
+  }, {passive: true});
+
+  // ── THUMB GALLERY ──
+  const thumbGrid = document.getElementById('thumbGrid');
+  photos.forEach((src, i) => {
+    const div = document.createElement('div');
+    div.className = 'thumb';
+    div.addEventListener('click', () => openLightbox(i));
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `Foto ${i+1}`;
+    img.loading = 'lazy';
+    div.appendChild(img);
+    thumbGrid.appendChild(div);
+  });
+
+  // ── LIGHTBOX ──
+  let lbIdx = 0;
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCounter = document.getElementById('lbCounter');
+
+  function openLightbox(i) {
+    lbIdx = i;
+    lbImg.src = photos[i];
+    lbCounter.textContent = `${i + 1} / ${photos.length}`;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function lightboxMove(dir) {
+    lbIdx = (lbIdx + dir + photos.length) % photos.length;
+    lbImg.src = photos[lbIdx];
+    lbCounter.textContent = `${lbIdx + 1} / ${photos.length}`;
+  }
+
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lightboxMove(-1);
+    if (e.key === 'ArrowRight') lightboxMove(1);
+  });
+</script>
+</body>
+</html>
